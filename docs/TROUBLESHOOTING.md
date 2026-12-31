@@ -7,7 +7,7 @@ Because MotoSphere is an independent freeware utility without a paid code-signin
 MotoSphere communicates with the official signed `Lenovo ACPI-Compliant Virtual Power Controller` driver (`AcpiVpc.sys` / `\\.\EnergyDrv`) using allow-listed `VPC2004` `GBMD`/`SBMC` calls (`0x831020F8`). It requires no administrator privileges and re-reads the firmware bitmask to confirm every change. If your laptop does not have this driver or compatible firmware, the control remains disabled safely.
 
 ## 3. Why does Battery Cell Temp say "Not Reported by Firmware"?
-On the tested Moto Book 60 (`83NY`), Windows' standard `IOCTL_BATTERY_QUERY_INFORMATION(BatteryTemperature)` API returns `ERROR_INVALID_FUNCTION` (code `1`), meaning the firmware does not report battery cell temperature to Windows. MotoSphere displays the live platform **ACPI Thermal Zone (`\_TZ.TZ00`)** honestly on the **System** tab instead of faking a battery temperature.
+On some Moto Book 60 series firmware, Windows' standard `IOCTL_BATTERY_QUERY_INFORMATION(BatteryTemperature)` API returns `ERROR_INVALID_FUNCTION` (code `1`), meaning the firmware does not report battery cell temperature to Windows. MotoSphere displays the live platform **ACPI Thermal Zone (`\_TZ.TZ00`)** honestly on the **System** tab instead of faking a battery temperature.
 
 ## 4. Why does Power Rate show `0.00 W` or `Rate Unavailable`?
 - **`0.00 W` (`Idle (Holding on AC)`):** Your charger is connected and the battery is neither charging nor discharging (common when Conservation Mode or 100% full is reached).

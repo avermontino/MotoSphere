@@ -5,9 +5,16 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: read
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -16,6 +23,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Setup .NET 9 SDK
         uses: actions/setup-dotnet@v4
@@ -36,3 +44,46 @@ jobs:
 
       - name: Publish self-contained Windows release
         run: dotnet publish src-dotnet/MotoSphere.App/MotoSphere.App.csproj -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=false -o dist/app
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          $isccCandidates = @(
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+            "C:\Program Files\Inno Setup 6\ISCC.exe"
+          )
+          $iscc = $isccCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup --no-progress -y
+          }
+          $iscc = $isccCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            throw "Inno Setup compiler (ISCC.exe) not found after installation."
+          }
+          Write-Host "Using Inno Setup: $iscc"
+          "ISCC_PATH=$iscc" >> $env:GITHUB_ENV
+
+      - name: Build Windows installer & SHA-256 checksum
+        shell: pwsh
+        run: |
+          & "$env:ISCC_PATH" "scripts\installer.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
+          $versioned = Get-ChildItem "dist\installer\MotoSphere-Setup-*-win-x64.exe" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (-not $versioned) { throw "Compiled installer not found in dist\installer\." }
+          $stable = "dist\installer\MotoSphere-Setup-win-x64.exe"
+          Copy-Item -Path $versioned.FullName -Destination $stable -Force
+          $hash = (Get-FileHash $stable -Algorithm SHA256).Hash
+          "$hash  MotoSphere-Setup-win-x64.exe" | Set-Content -Path "dist\installer\MotoSphere-Setup-win-x64.exe.sha256" -NoNewline -Encoding UTF8
+          Write-Host "Installer: $($versioned.Name) ($($versioned.Length) bytes)"
+          Write-Host "SHA-256:   $hash"
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MotoSphere-Windows-x64-Installer
+          path: |
+            dist/installer/MotoSphere-Setup-win-x64.exe
+            dist/installer/MotoSphere-Setup-win-x64.exe.sha256
+            dist/installer/MotoSphere-Setup-*-win-x64.exe
+          if-no-files-found: error
+          retention-days: 30

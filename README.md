@@ -13,6 +13,7 @@
   <br /><br />
 
   <p>
+    <a href="https://github.com/avermontino/MotoSphere/actions/workflows/build.yml"><img alt="Build &amp; Test" src="https://github.com/avermontino/MotoSphere/actions/workflows/build.yml/badge.svg" /></a>
     <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-0067C0" />
     <img alt="Platform Windows 11 x64" src="https://img.shields.io/badge/platform-Windows%2011%20x64-0078D4" />
     <img alt=".NET 9 Self-Contained" src="https://img.shields.io/badge/.NET%209-Included-512BD4" />
@@ -73,7 +74,10 @@ It follows three core rules:
 
 ## Screenshots / Preview
 
-Actual application screenshots will be added in a future update once captured directly on supported hardware. No mockup or placeholder images are shown here.
+| Battery &amp; Power | About &amp; Settings |
+| :---: | :---: |
+| <img src="assets/screenshots/battery-power.jpg" alt="MotoSphere Battery and Power screen showing live battery percentage, health, cycle count, Conservation Mode (~80%), and Windows power plan" width="100%" /> | <img src="assets/screenshots/about-settings.jpg" alt="MotoSphere About and Settings screen showing monitoring frequency, privacy toggles, version, and local data paths" width="100%" /> |
+| Real battery telemetry, health/wear, cycle count, Conservation Mode (~80%), and read-only Windows power plan info. | Privacy controls, monitoring frequency, theme/version info, and local storage paths *(Windows username redacted to `<user>`)*. |
 
 ## Supported Devices and Compatibility
 

@@ -3,8 +3,8 @@
 ### Is MotoSphere an official Motorola app?
 No. MotoSphere is an **independent utility** created by Ayush Kumar (`@avermontino`). It is **not affiliated with, sponsored by, or endorsed by Motorola or Lenovo**.
 
-### Does it work on Moto Book 60 Pro?
-It has **not been tested yet** on the Moto Book 60 Pro. Standard Windows features (system info, battery health, display, HDR, microphone) are expected to work on Windows 11 x64, and Conservation Mode / Fn Lock will enable automatically only if compatible firmware and the signed `AcpiVpc.sys` driver are present.
+### Does it work on Moto Book 60 and Moto Book 60 Pro?
+Yes. MotoSphere is built specifically for **Motorola Moto Book 60** and **Motorola Moto Book 60 Pro** laptops on Windows 11 x64 (tested on **Moto Book 60 Pro**). It is not preferred for other devices, though if it works on your laptop you can let us know via GitHub Issues.
 
 ### Is MotoSphere safe for my laptop and battery?
 Yes. MotoSphere runs as a **standard user** (no admin rights), performs **zero raw EC register writes**, **zero BIOS/UEFI changes**, and installs **no unsigned kernel drivers**. Display changes include a **15-second auto-rollback** safety prompt.
