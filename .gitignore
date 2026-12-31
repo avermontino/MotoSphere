@@ -1,0 +1,33 @@
+# Node / Frontend
+node_modules/
+npm-debug.log*
+.vite/
+tsconfig.tsbuildinfo
+
+# .NET / Build outputs
+bin/
+obj/
+dist/
+src-dotnet/MotoSphere.App/wwwroot/
+TestResults/
+*.user
+*.suo
+*.cache
+.vs/
+.vscode/
+
+# Local logs & user runtime files
+*.log
+*.tmp
+logs/
+webview2/
+battery_history.json
+settings.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Original unedited source art (keep only processed branding assets)
+assets/original/

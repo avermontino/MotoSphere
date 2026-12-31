@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>motosphere.ico</ApplicationIcon>
+    <AssemblyName>MotoSphere</AssemblyName>
+    <AssemblyTitle>MotoSphere</AssemblyTitle>
+    <RootNamespace>MotoSphere.App</RootNamespace>
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
+    <Authors>Ayush Kumar</Authors>
+    <Company>Ayush Kumar (@avermontino)</Company>
+    <Product>MotoSphere</Product>
+    <Copyright>Copyright (c) 2026 Ayush Kumar</Copyright>
+    <Description>MotoSphere — An independent laptop monitoring and control utility.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3240.44" />
+    <ProjectReference Include="..\MotoSphere.Core\MotoSphere.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="motosphere.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

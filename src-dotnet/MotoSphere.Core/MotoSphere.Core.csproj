@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <RootNamespace>MotoSphere.Core</RootNamespace>
+    <Version>1.0.1</Version>
+    <Authors>Ayush Kumar</Authors>
+    <Company>Ayush Kumar (@avermontino)</Company>
+    <Product>MotoSphere</Product>
+    <Copyright>Copyright (c) 2026 Ayush Kumar</Copyright>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="9.0.4" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="9.0.4" />
+  </ItemGroup>
+</Project>
