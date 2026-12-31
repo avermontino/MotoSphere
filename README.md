@@ -19,7 +19,7 @@
     <img alt="Source-Available Proprietary Freeware" src="https://img.shields.io/badge/license-Proprietary%20Freeware-amber" />
   </p>
 
-  <p><sub>No administrator rights required • .NET 9 bundled • Zero telemetry • Tested on Motorola Moto Book 60 (83NY)</sub></p>
+  <p><sub>No administrator rights required • .NET 9 bundled • Zero telemetry • Built for Motorola Moto Book 60 &amp; Moto Book 60 Pro</sub></p>
 </div>
 
 ---
@@ -77,11 +77,13 @@ Actual application screenshots will be added in a future update once captured di
 
 ## Supported Devices and Compatibility
 
+Built specifically for **Motorola Moto Book 60** and **Motorola Moto Book 60 Pro** laptops.
+
 | Device | Status | Notes |
 | :--- | :--- | :--- |
-| **Motorola Moto Book 60 (`83NY` / `14IAH10`, BIOS `SFCN08WW`)** | **Tested** | Primary test unit on Windows 11 Build `26300`. System info, battery telemetry/health, Conservation Mode (~80%), and Fn Lock verified. |
-| **Motorola Moto Book 60 Pro** | **Not yet tested** | Standard Windows features are expected to work. Conservation Mode & Fn Lock depend on compatible driver/firmware support. |
-| **Other Windows 11 Laptops** | **Unverified** | Standard Windows features generally work; OEM controls enable automatically only if a compatible signed `AcpiVpc.sys` (`\\.\EnergyDrv`) driver responds safely. |
+| **Motorola Moto Book 60** | **Supported** | Built for Moto Book 60. Core Windows features, battery telemetry/health, display controls, microphone controls, Conservation Mode (~80%), and Fn Lock. |
+| **Motorola Moto Book 60 Pro** | **Supported** | Built for Moto Book 60 Pro (see testing note at the bottom of this page). |
+| **Other Laptops / Devices** | **Not preferred** | Not preferred for other devices. However, if it works on your laptop, please let us know via [GitHub Issues](https://github.com/avermontino/MotoSphere/issues). |
 
 See full details in **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)** and **[docs/FEATURE_COMPATIBILITY.md](docs/FEATURE_COMPATIBILITY.md)**.
 
@@ -112,7 +114,7 @@ Having trouble with SmartScreen, tray mode, Conservation Mode, display settings,
 ## Known Limitations
 
 - **Unsigned Installer:** Releases are not yet signed with a paid Code Signing Certificate, so Windows SmartScreen may show a first-run warning.
-- **Battery Cell Temperature:** The tested Moto Book 60 (`83NY`) firmware does not report battery cell temperature through Windows' standard battery API (`ERROR_INVALID_FUNCTION`). MotoSphere displays `Not Reported by Firmware` instead of fabricating a value.
+- **Battery Cell Temperature:** Some Moto Book 60 series firmware does not report battery cell temperature through Windows' standard battery API (`ERROR_INVALID_FUNCTION`). MotoSphere displays `Not Reported by Firmware` instead of fabricating a value.
 - **No CPU/GPU Core Temps or Fan RPM:** Safe, non-admin Windows APIs do not expose per-core CPU/GPU die temperatures or fan RPM. Only the platform ACPI thermal zone (`\_TZ.TZ00`) is shown.
 - **Hardware-Dependent Controls:** Conservation Mode (~80%) and Fn Lock require a compatible signed `Lenovo ACPI-Compliant Virtual Power Controller` (`AcpiVpc.sys` / `\\.\EnergyDrv`) driver.
 - **No OEM `Fn + Q` Switching:** Proprietary `Fn + Q` performance-mode switching is not included; only read-only Windows power plan information is shown.
@@ -170,3 +172,7 @@ npm.cmd install
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 </details>
+
+---
+
+<sub>Tested on **Motorola Moto Book 60 Pro**.</sub>
