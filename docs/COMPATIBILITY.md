@@ -6,11 +6,11 @@ MotoSphere uses **runtime capability detection** — every hardware control chec
 
 | Device | Status | Notes |
 | :--- | :--- | :--- |
-| **Motorola Moto Book 60 (`83NY` / `14IAH10`, BIOS `SFCN08WW`)** | **Tested** | Primary test machine. Standard Windows features, **Conservation Mode (~80%)**, and **Fn Lock** verified on Windows 11 Build `26300`. |
-| **Motorola Moto Book 60 Pro** | **Not yet tested** | Expected to support standard Windows features. Conservation Mode and Fn Lock depend on whether the unit ships with a compatible signed `AcpiVpc.sys` (`\\.\EnergyDrv`) driver and `VPC2004` firmware. |
-| **Other Motorola / Lenovo Laptops** | **Unverified** | Standard Windows features (System Info, Display, HDR, DPI, Mic, Battery health/telemetry) typically work on Windows 11 x64. OEM controls activate only if a compatible driver responds safely. |
+| **Motorola Moto Book 60** | **Supported** | Built for Moto Book 60. Standard Windows features, **Conservation Mode (~80%)**, and **Fn Lock** supported where the compatible driver is present. |
+| **Motorola Moto Book 60 Pro** | **Supported** | Tested on Moto Book 60 Pro. |
+| **Other Devices** | **Not preferred** | Not preferred for other devices, though if it works on your laptop, please let us know via GitHub Issues. |
 
-## Feature-by-Feature Status (Moto Book 60 `83NY`)
+## Feature-by-Feature Status (Moto Book 60 / Moto Book 60 Pro)
 
 | Feature | Tested Result |
 | :--- | :--- |
@@ -20,7 +20,7 @@ MotoSphere uses **runtime capability detection** — every hardware control chec
 | Microphone list, default badge, mute, input level, peak meter | Read verified; audio is never recorded |
 | Battery %, health, design/full capacity, cycle count, voltage | Works (real Win32 `IOCTL_BATTERY_*`) |
 | Battery power rate (`+ W` / `- W`) | AC idle (`0.00 W`) verified; active `+ W` / `- W` varies by firmware & charger state |
-| Battery cell temperature | **Not Reported by Firmware** on Moto Book 60 `83NY` |
+| Battery cell temperature | **Not Reported by Firmware** on units where the battery API does not expose it |
 | Conservation Mode (~80%) & No Limit (100%) | **Works** (round-trip verified via signed `\\.\EnergyDrv`) |
 | Keyboard Fn Lock | **Works** (round-trip verified via signed `\\.\EnergyDrv`, synced with `Fn + Esc`) |
 | Windows Power Plan info | Works (read-only) |
