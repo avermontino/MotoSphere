@@ -34,7 +34,7 @@
 MotoSphere is a simple, lightweight desktop app that gives you **real hardware information and safe everyday controls** for your laptop without bloatware, background services, or cloud tracking.
 
 It follows three core rules:
-- **Real Data Only** — If your laptop does not report a sensor, MotoSphere tells you honestly instead of guessing.
+- **Real Data Only** — If your Motorolla Motobook laptop does not report a sensor, MotoSphere tells you honestly instead of guessing.
 - **Verified Controls** — After changing a setting, MotoSphere re-reads Windows or your laptop driver to confirm it actually worked.
 - **Safety First** — No risky BIOS edits, no raw firmware writes, no unsigned kernel drivers, and no administrator password needed.
 
@@ -85,9 +85,9 @@ Built specifically for **Motorola Moto Book 60** and **Motorola Moto Book 60 Pro
 
 | Device | Status | Notes |
 | :--- | :--- | :--- |
-| **Motorola Moto Book 60** | **Supported** | Built for Moto Book 60. Core Windows features, battery telemetry/health, display controls, microphone controls, Conservation Mode (~80%), and Fn Lock. |
-| **Motorola Moto Book 60 Pro** | **Supported** | Built for Moto Book 60 Pro (see testing note at the bottom of this page). |
-| **Other Laptops / Devices** | **Not preferred** | Not preferred for other devices. However, if it works on your laptop, please let us know via [GitHub Issues](https://github.com/avermontino/MotoSphere/issues). |
+| **Motorola Moto Book 60** | **Supported** | Built for Moto Book 60. |
+| **Motorola Moto Book 60 Pro** | **Supported** | Built for Moto Book 60 Pro. |
+| **Other Laptops / Devices** | **Not preferred** | However, if it works on your laptop, please let us know via [GitHub Issues](https://github.com/avermontino/MotoSphere/issues). |
 
 See full details in **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)** and **[docs/FEATURE_COMPATIBILITY.md](docs/FEATURE_COMPATIBILITY.md)**.
 
